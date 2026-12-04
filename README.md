@@ -25,4 +25,4 @@ Expected URLs are written explicitly in [the route fixtures](tests/seo/routes.js
 
 ## GitHub Actions
 
-Open a pull request with `develop` as its base branch. The [SEO canonicals workflow](.github/workflows/seo-canonicals.yml) runs on PR creation and updates. Look for **Canonical tags** under the PR's **Checks** tab. Download the logs from the workflow run's artifacts, or use **Run workflow** on the **Actions** tab to trigger it manually.
+Open a pull request with `main` as its base branch. The [SEO canonicals workflow](.github/workflows/seo-canonicals.yml) runs on PR creation and updates. Look for **Canonical tags** under the PR's **Checks** tab. Download the logs from the workflow run's artifacts, or use **Run workflow** on the **Actions** tab to trigger it manually.
