@@ -1,0 +1,21 @@
+{
+  "name": "canonical-playground",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/seo/canonical-url.test.mjs",
+    "test:seo": "bash scripts/test-seo.sh"
+  },
+  "dependencies": {
+    "next": "15.5.18",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "puppeteer-core": "25.6.0"
+  }
+}

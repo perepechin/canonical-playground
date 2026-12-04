@@ -1,0 +1,60 @@
+name: SEO canonicals
+
+on:
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-canonicals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  canonicals:
+    name: Canonical tags
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run canonical URL unit tests
+        run: |
+          mkdir -p test-results/seo
+          npm test 2>&1 | tee test-results/seo/unit.log
+
+      - name: Build the production app
+        run: npm run build 2>&1 | tee test-results/seo/build.log
+
+      - name: Check canonical tags in HTML and Chrome
+        run: |
+          export CHROME_EXECUTABLE_PATH="$(command -v google-chrome)"
+          npm run test:seo
+
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: seo-canonicals-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/seo/*.log
+          if-no-files-found: ignore
+          retention-days: 7

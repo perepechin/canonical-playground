@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "template": "/",
+      "canonical": "https://canonical-playground.example/"
+    },
+    {
+      "path": "/articles/canonical-urls",
+      "template": "/articles/[slug]",
+      "canonical": "https://canonical-playground.example/articles/canonical-urls"
+    }
+  ],
+  "redirects": [
+    {
+      "path": "/articles/canonical-urls/amp",
+      "status": 308,
+      "destination": "/articles/canonical-urls"
+    }
+  ]
+}
