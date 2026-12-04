@@ -16,6 +16,7 @@ export default function DemoPage({ title, path, children }) {
         <ul>
           <li><Link href="/?utm_source=demo#content">Home</Link></li>
           <li><Link href="/articles/canonical-urls?utm_source=demo#content">Article</Link></li>
+          <li><Link href="/guide?utm_source=demo#content">Guide</Link></li>
         </ul>
       </nav>
       <main id="content">

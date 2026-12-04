@@ -9,6 +9,11 @@
       "path": "/articles/canonical-urls",
       "template": "/articles/[slug]",
       "canonical": "https://canonical-playground.example/articles/canonical-urls"
+    },
+    {
+      "path": "/guide",
+      "template": "/guide",
+      "canonical": "https://canonical-playground.example/guide"
     }
   ],
   "redirects": [
