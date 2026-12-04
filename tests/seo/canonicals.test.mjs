@@ -119,6 +119,7 @@ describe("Hydration and client-side navigation", () => {
     test(fixture.path, { timeout: 30_000 }, async (t) => {
       const page = await browser.newPage();
       t.after(() => page.close());
+      await page.setCacheEnabled(false);
       page.setDefaultTimeout(10_000);
       const trackedPath = `${fixture.path}${trackingQuery}#content`;
 
