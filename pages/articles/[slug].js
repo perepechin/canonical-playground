@@ -19,7 +19,7 @@ export function getStaticProps() {
 
 export default function Article({ article }) {
   return (
-    <DemoPage title={article.title} path={`/articles/${article.slug}`}>
+    <DemoPage title={article.title} path="/articles/outdated-url">
       <p>{article.text}</p>
     </DemoPage>
   );
